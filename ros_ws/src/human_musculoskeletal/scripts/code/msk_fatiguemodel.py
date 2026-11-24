@@ -4,7 +4,7 @@ from functools import cached_property
 import numpy as np
 import casadi as ca
 
-from .msk_data import (MSKdataset, Interpolants, MuscleInfo,
+from msk_data import (MSKdataset, Interpolants, MuscleInfo,
                        ThresholdedParams, ThreeCompartmentParams)
 
 class FatigueModel(ABC):

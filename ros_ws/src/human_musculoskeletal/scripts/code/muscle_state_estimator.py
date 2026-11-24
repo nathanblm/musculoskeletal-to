@@ -1,9 +1,9 @@
 import numpy as np
 import opensim as osim
 
-from .msk_data import MSKdataset, MuscleInfo, ModelInfo, RMRconfig
-from .msk_fatiguemodel import Thresholded
-from ..rmr_solver import ActSquared, RMRsolver
+from msk_data import MSKdataset, MuscleInfo, ModelInfo, RMRconfig
+from msk_fatiguemodel import Thresholded
+from rmr_solver import ActSquared, RMRsolver
 
 
 class MuscleStateEstimator:

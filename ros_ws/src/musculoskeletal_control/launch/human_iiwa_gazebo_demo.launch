@@ -2,15 +2,19 @@
   <arg name="gui" default="true"/>
   <arg name="video_device" default="/dev/video0"/>
   <arg name="image_topic" default="/camera/webcam/image_raw"/>
-  <arg name="robot_spawn_x" default="0.4"/>
-  <arg name="robot_spawn_y" default="0.6"/>
-  <arg name="robot_base_in_human_root" default="[0.4, 0.6, 0, 0, 0, 0, 1]"/>
-  <arg name="robot_ee_in_endpoint" default="[-0.15, 0, 0, 0, 0, 0, 1]"/>
+  <arg name="human_root_in_robot_base" default="[-0.4, -0.6, 0, 0, 0, 0]"/>
+  <arg name="robot_ee_in_endpoint" default="[-0.15, 0, 0, 0, 0, 0]"/>
   <arg name="model_path" default="$(find human_musculoskeletal)/../../../musculoskeletal_models/tsm_hand_4DOF/tsm_hand_4DOF.osim"/>
 
   <!-- This starts Gazebo, the webcam pose estimator, and the human model. -->
   <include file="$(find human_musculoskeletal)/launch/human_gazebo.launch">
     <arg name="gui" value="$(arg gui)"/>
+    <arg name="spawn_x" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[0])"/>
+    <arg name="spawn_y" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[1])"/>
+    <arg name="spawn_z" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[2])"/>
+    <arg name="spawn_roll" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[3])"/>
+    <arg name="spawn_pitch" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[4])"/>
+    <arg name="spawn_yaw" value="$(eval arg('human_root_in_robot_base').strip('[]').split(',')[5])"/>
     <arg name="video_device" value="$(arg video_device)"/>
     <arg name="image_topic" value="$(arg image_topic)"/>
     <arg name="model_path" value="$(arg model_path)"/>
@@ -22,7 +26,7 @@
     <arg name="controller" value="CartesianImpedanceController"/>
   </include>
   <node pkg="gazebo_ros" type="spawn_model" name="iiwa_spawner" output="screen"
-        args="-urdf -model iiwa -param robot_description -x $(arg robot_spawn_x) -y $(arg robot_spawn_y)"/>
+        args="-urdf -model iiwa -param robot_description -x 0 -y 0"/>
   <param name="/iiwa/CartesianImpedanceController/dynamic_reconfigure_server_node/nullspace_control" value="true"/>
   <include file="$(find iiwa_impedance_control)/launch/iiwa_impedance_control.launch">
     <arg name="controller" value="CartesianImpedanceController"/>
@@ -30,7 +34,7 @@
 
   <include file="$(find musculoskeletal_control)/launch/human_iiwa_pose_coupling.launch">
     <arg name="model_path" value="$(arg model_path)"/>
-    <arg name="robot_base_in_human_root" value="$(arg robot_base_in_human_root)"/>
+    <arg name="human_root_in_robot_base" value="$(arg human_root_in_robot_base)"/>
     <arg name="robot_ee_in_endpoint" value="$(arg robot_ee_in_endpoint)"/>
     <arg name="command_robot" value="true"/>
   </include>

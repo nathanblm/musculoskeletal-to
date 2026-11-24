@@ -4,7 +4,6 @@ project(human_musculoskeletal)
 find_package(catkin REQUIRED COMPONENTS cv_bridge message_generation roscpp rospy sensor_msgs std_msgs)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GAZEBO REQUIRED gazebo)
-catkin_python_setup()
 add_message_files(FILES MuscleState.msg)
 generate_messages(DEPENDENCIES std_msgs)
 catkin_package(CATKIN_DEPENDS cv_bridge message_runtime roscpp rospy sensor_msgs std_msgs)
@@ -23,3 +22,4 @@ catkin_install_python(PROGRAMS
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 install(DIRECTORY launch description data DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+install(DIRECTORY scripts/code scripts/rmr_solver DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

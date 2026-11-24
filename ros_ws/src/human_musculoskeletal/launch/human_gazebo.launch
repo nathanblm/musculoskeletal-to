@@ -1,7 +1,12 @@
 <launch>
   <arg name="urdf" default="$(find human_musculoskeletal)/description/tsm_hand_4DOF/tsm_hand_4DOF_aCol.urdf"/>
   <arg name="model_name" default="tsm_hand_4DOF"/>
+  <arg name="spawn_x" default="0.0"/>
+  <arg name="spawn_y" default="0.0"/>
   <arg name="spawn_z" default="0.0"/>
+  <arg name="spawn_roll" default="0.0"/>
+  <arg name="spawn_pitch" default="0.0"/>
+  <arg name="spawn_yaw" default="0.0"/>
   <arg name="gui" default="true"/>
   <arg name="paused" default="false"/>
   <arg name="use_publisher" default="true"/>
@@ -34,7 +39,7 @@
   </include>
 
   <node pkg="gazebo_ros" type="spawn_model" name="human_spawner" output="screen"
-        args="-urdf -model $(arg model_name) -param human_description -z $(arg spawn_z)"/>
+        args="-urdf -model $(arg model_name) -param human_description -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -R $(arg spawn_roll) -P $(arg spawn_pitch) -Y $(arg spawn_yaw)"/>
 
   <group if="$(arg use_publisher)">
     <include file="$(find human_musculoskeletal)/launch/human_state_publisher.launch">
